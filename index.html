@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đồng hồ kỹ thuật số</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>ĐỒNG HỒ KỸ THUẬT SỐ</h1>
+
+    <div id="clock">
+        00:00:00
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Album hình ảnh</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: #f2f2f2;
+        }
+
+        h1 {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .album img {
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 10px;
+        }
+
+        .album img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-content {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ALBUM HÌNH ẢNH</h1>
+
+    <!-- Danh sách ảnh nhỏ -->
+    <div class="row album">
+
+        <div class="col-md-3 mb-4">
+            <img src="images/img1.jpg"
+                 class="img-fluid"
+                 data-toggle="modal"
+                 data-target="#imageModal"
+                 data-src="images/img1.jpg"
+                 alt="Ảnh 1">
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <img src="images/img2.jpg"
+                 class="img-fluid"
+                 data-toggle="modal"
+                 data-target="#imageModal"
+                 data-src="images/img2.jpg"
+                 alt="Ảnh 2">
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <img src="images/img3.jpg"
+                 class="img-fluid"
+                 data-toggle="modal"
+                 data-target="#imageModal"
+                 data-src="images/img3.jpg"
+                 alt="Ảnh 3">
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <img src="images/img4.jpg"
+                 class="img-fluid"
+                 data-toggle="modal"
+                 data-target="#imageModal"
+                 data-src="images/img4.jpg"
+                 alt="Ảnh 4">
+        </div>
+
+    </div>
+</div>
+
+<!-- BOOTSTRAP MODAL -->
+<div class="modal fade" id="imageModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Xem ảnh</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    &times;
+                </button>
+            </div>
+
+            <div class="modal-body text-center">
+                <img id="modalImage"
+                     src=""
+                     class="img-fluid"
+                     alt="Ảnh lớn">
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- JAVASCRIPT XỬ LÝ CLICK ẢNH -->
+<script>
+document.querySelectorAll('img[data-toggle="modal"]').forEach(img => {
+    img.addEventListener('click', function () {
+        const src = this.getAttribute('data-src');
+        document.getElementById('modalImage').setAttribute('src', src);
+    });
+});
+</script>
+
+</body>
+</html>
